@@ -1,66 +1,50 @@
-A Python script that analyzes a stock portfolio and runs a Monte Carlo price simulation.
+# Portfolio analysis and Monte Carlo simulation
 
---Features--
-- Calculates total portfolio value
-- Identifies the largest and smallest positions
-- Calculates profit and loss for each ticker
-- Calculates portfolio weights
-- Measures historical price volatility
-- Simulates 10,000 possible one-year price paths
-- Displays portfolio and simulation charts
+A Python script that analyzes a small stock portfolio, simulates 10,000 possible one-year price paths, and uses them to price a call option.
 
---Files--
+## What it does
 
-- `codeful.py` — main analysis and simulation script
+- Calculates each position's value, profit or loss, return and weight
+- Measures daily volatility from past prices
+- Simulates 10,000 one-year price paths
+- Prices a call option from the simulated final prices
+- Draws three charts: price paths, final prices, and profit by stock
 
-- `holdings.csv` — shares owned and cost basis
+![200 simulated one-year price paths](images/price_paths.png)
 
-- `current_prices.csv` — current prices for each ticker
+![Distribution of final prices](images/final_prices.png)
 
-- `prices.csv` — historical closing prices
+## Example output
 
---Requirements--
+The CSV files hold small made-up sample data.
 
-- pandas
-- NumPy
-- Matplotlib
---------------------
-The CSV files must be in the same folder as `codeful.py`.
+```
+Your total value is 4010
+Your biggest position is AAPL with a value of 1800
+Your total pnl is 210
+Mean : 105.06
+Median : 91.49
+5th percentile : 38.85
+95th percentile : 217.90
+Estimated call option price: $22.70
+```
 
---CSV FILES--
+## Run it
 
-** current_prices.csv **
+```
+pip install pandas numpy matplotlib
+python codeful.py
+```
 
-  ticker,price
-  
-  AAPL,180
-  
-  TSLA,250
-  
-  NVDA,12
-  
-** prices.csv **
+| File | Contents |
+|---|---|
+| `holdings.csv` | ticker, shares, cost basis |
+| `current_prices.csv` | ticker, price |
+| `prices.csv` | date, close |
 
-  date,close
-  
-  2026-01-02,100
-  
-  2026-01-03,103
-  
-  2026-01-04,101
-  
-  
-** holdings.csv **
+## Limits
 
-  ticker,shares,cost_basis
-  
-  AAPL,10,150
-  
-  TSLA,5,300
-  
-  NVDA,8,100
-  
+- Volatility comes from only 5 sample prices, so the simulated range is far wider than a real stock index
+- Daily returns are assumed to follow a normal distribution, which real markets don't
 
-
------Disclaimer-----
-This project is for educational purposes only. It is not financial advice, and the simulations do not predict actual market performance.
+For learning only, not financial advice.
